@@ -1,4 +1,5 @@
 import { About } from "./About";
+import { ContactSection } from "./ContactSection";
 import { ExperienceSection } from "./ExperienceSection";
 import { Hero } from "./Hero";
 import { Nav } from "./Nav";
@@ -9,9 +10,6 @@ import { SECTIONS } from "./sections";
 
 const index = (id: string) =>
   String(SECTIONS.findIndex((s) => s.id === id) + 1).padStart(2, "0");
-
-const BUILT = ["work", "about", "stack", "experience"];
-const REMAINING = SECTIONS.filter((s) => !BUILT.includes(s.id));
 
 export function StandardExperience() {
   return (
@@ -47,16 +45,7 @@ export function StandardExperience() {
           <ExperienceSection />
         </SectionShell>
 
-        {REMAINING.map((s) => (
-          <SectionShell
-            key={s.id}
-            id={s.id}
-            index={index(s.id)}
-            title={s.label}
-          >
-            <p className="mt-8 text-ivory-dim">Coming next.</p>
-          </SectionShell>
-        ))}
+        <ContactSection index={index("contact")} />
       </main>
     </div>
   );

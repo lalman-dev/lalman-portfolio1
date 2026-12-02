@@ -292,6 +292,10 @@ export const portfolio: Portfolio = {
         "Building AI-powered web features with React, Next.js, TypeScript and Tailwind CSS.",
       highlights: [
         "Integrating REST APIs and LLM services, including streaming responses and structured AI output rendering.",
+        "Developing reusable component systems for the product interface.",
+        "Collaborating with AI engineers to ship production-ready interfaces.",
+        "Owning frontend performance, accessibility and responsive UX across feature releases.",
+        "Contributing to agentic interface patterns: real-time AI task execution, tool calls and async state management.",
       ],
     },
     {
