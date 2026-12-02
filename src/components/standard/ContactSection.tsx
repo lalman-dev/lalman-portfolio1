@@ -5,6 +5,9 @@ import { portfolio } from "@/data/portfolio";
 import { ModeLink } from "@/components/shared/ModeTransition";
 import { Reveal } from "@/components/shared/Reveal";
 import { CopyEmail } from "./CopyEmail";
+import { ContactForm } from "./ContactForm";
+import { GoldDust } from "./GoldDust";
+import { PerfHud } from "./PerfHud";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -31,8 +34,15 @@ export function ContactSection({ index }: { index: string }) {
         className="pointer-events-none absolute -bottom-1/3 left-1/2 h-[90vh] w-[90vh] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(184,155,94,0.10),transparent)]"
       />
 
+      <GoldDust
+        max={40}
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      />
+
       <div className="relative mx-auto max-w-[1400px]">
-        <p className="eyebrow">{index} / Contact</p>
+        <p aria-hidden="true" className="eyebrow">
+          {index} / {"<Contact />"}
+        </p>
 
         <Reveal>
           <h2
@@ -68,6 +78,10 @@ export function ContactSection({ index }: { index: string }) {
           <Reveal className="lg:col-span-7">
             <p className="eyebrow mb-6">Email</p>
             <CopyEmail email={profile.email} />
+            <div className="mt-20">
+              <p className="eyebrow mb-8">Or write here</p>
+              <ContactForm />
+            </div>
           </Reveal>
 
           <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
@@ -114,6 +128,7 @@ export function ContactSection({ index }: { index: string }) {
             © {profile.name}
             {profile.location && ` / ${profile.location}`}
           </p>
+          <PerfHud />
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <ModeLink
               to="developer"
