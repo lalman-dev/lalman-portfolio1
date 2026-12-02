@@ -140,6 +140,22 @@ export function ProjectDialog({
             </Block>
           )}
 
+          {project.lighthouse && (
+            <Block label="Lighthouse">
+              <p className="font-mono text-sm text-ivory-dim">
+                {[
+                  `${project.lighthouse.performance} Performance`,
+                  `${project.lighthouse.accessibility} Accessibility`,
+                  `${project.lighthouse.bestPractices} Best Practices`,
+                  `${project.lighthouse.seo} SEO`,
+                  ...(project.lighthouse.agenticBrowsing
+                    ? [`${project.lighthouse.agenticBrowsing} Agentic Browsing`]
+                    : []),
+                ].join(" · ")}
+              </p>
+            </Block>
+          )}
+
           {(project.liveUrl || project.githubUrl) && (
             <div className="mt-12 flex flex-wrap gap-4">
               {project.liveUrl && (

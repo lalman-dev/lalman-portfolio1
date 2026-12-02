@@ -50,6 +50,7 @@ export const portfolio: Portfolio = {
     { id: "auth-js", name: "Auth.js", group: "backend" },
     { id: "jwt", name: "JWT", group: "backend" },
     { id: "supabase", name: "Supabase", group: "backend" },
+    { id: "stripe", name: "Stripe", group: "backend" },
     { id: "mongodb", name: "MongoDB", group: "database" },
     { id: "postgresql", name: "PostgreSQL", group: "database" },
     { id: "drizzle", name: "Drizzle ORM", group: "database" },
@@ -76,16 +77,23 @@ export const portfolio: Portfolio = {
       role: "Design and development",
       skills: ["react", "typescript", "tailwind", "vite"],
       image: "/images/projects/agent-visualizer.jpg",
+      lighthouse: {
+        performance: 100,
+        accessibility: 96,
+        bestPractices: 100,
+        seo: 97,
+        agenticBrowsing: "2/2",
+      },
       liveUrl: "https://agent-visualizer.vercel.app/",
       githubUrl: "https://github.com/lalman-dev/agent-visualizer",
       details: {
         problem:
           "Multi-agent workflows are hard to follow: parallel tasks, retries and streamed output leave you guessing what the system is doing.",
         approach:
-          "A demo research agent working through filings and earnings data, with every task state shown as it changes. The agent is simulated.",
-        // Event-sourcing replay, DAG view and SSE backend are in progress: add only once live.
+          "A reducer-based state machine simulates the agent run, and an event-sourced replay engine lets you replay it, with a DAG view built on dagre. The agent itself is simulated.",
         decisions: [
           "A pure reducer models parallel task groups, retries and cancellations as event transitions, so the UI always matches execution order.",
+          "State is derived by replaying an append-only event log through that same reducer.",
         ],
       },
     },
@@ -102,6 +110,7 @@ export const portfolio: Portfolio = {
         "nextjs",
         "typescript",
         "tailwind",
+        "framer-motion",
         "supabase",
         "postgresql",
         "drizzle",
@@ -111,9 +120,12 @@ export const portfolio: Portfolio = {
       ],
       image: "/images/projects/capital-governance-forum.jpg",
       liveUrl: "https://capital-governance-forum.vercel.app",
-      // githubUrl: TODO(confirm) repo URL, or leave private.
-      // TODO(confirm) OK to show publicly? Event details were confidential. Name the employer or not?
-      // Lighthouse scores deliberately omitted until re-verified.
+      lighthouse: {
+        performance: 99,
+        accessibility: 97,
+        bestPractices: 100,
+        seo: 100,
+      },
       details: {
         problem:
           "The brief asked for a landing page with one AI-powered feature. I extended it into a small full-stack platform.",
@@ -140,12 +152,20 @@ export const portfolio: Portfolio = {
         "typescript",
         "mongodb",
         "auth-js",
+        "stripe",
         "jwt",
         "tailwind",
         "framer-motion",
         "vercel",
       ],
       image: "/images/projects/ryvo.jpg",
+      lighthouse: {
+        performance: 100,
+        accessibility: 95,
+        bestPractices: 100,
+        seo: 100,
+        agenticBrowsing: "2/2",
+      },
       liveUrl: "https://ryvo-lux.vercel.app/",
       githubUrl: "https://github.com/lalman-dev/ryvo",
       details: {
@@ -181,6 +201,13 @@ export const portfolio: Portfolio = {
         "jwt",
       ],
       image: "/images/projects/ai-resume-studio.jpg",
+      lighthouse: {
+        performance: 100,
+        accessibility: 95,
+        bestPractices: 100,
+        seo: 100,
+        agenticBrowsing: "2/2",
+      },
       liveUrl: "https://ai-resume-studio-snowy.vercel.app/",
       githubUrl: "https://github.com/lalman-dev/AI-Resume-Studio",
       details: {
@@ -193,7 +220,7 @@ export const portfolio: Portfolio = {
           "A single global Axios interceptor fixed inconsistent JWT handling across 12 API routes.",
         ],
         challenges: [
-          "A later accessibility pass added fieldset/legend grouping, ARIA labels and aria-live updates.",
+          "A v2 pass fixed 15+ client-side and 8 server-side issues across seven staged sessions.",
         ],
       },
     },
@@ -201,7 +228,7 @@ export const portfolio: Portfolio = {
       id: "hacker-news-portal",
       name: "Hacker News Reader",
       summary:
-        "A search and reading interface for Hacker News, with server-rendered first load and client-side search, pagination and filtering.",
+        "A performance-first Hacker News reader with a deliberate SSR/CSR split per page: server-rendered content for a fast first paint, client-side search to skip server round trips.",
       category: "Frontend",
       status: "personal",
       featured: false,
@@ -215,6 +242,12 @@ export const portfolio: Portfolio = {
         "rest-api",
       ],
       image: "/images/projects/hacker-news-portal.jpg",
+      lighthouse: {
+        performance: 99,
+        accessibility: 97,
+        bestPractices: 100,
+        seo: 100,
+      },
       liveUrl: "https://hn-news-two.vercel.app/",
       githubUrl: "https://github.com/lalman-dev/hn-news",
       details: {
@@ -223,10 +256,9 @@ export const portfolio: Portfolio = {
         approach:
           "Server rendering for the first load, client state for search, pagination and filters, and loading and error states that absorb API hiccups.",
         decisions: [
-          "SSR/CSR hybrid chosen per feature, not per app.",
-          "Recursive comment threads.",
+          "SSR for content, CSR for search, chosen per page rather than per app.",
+          "Recursive comment threads with correct ARIA announcements at every nesting depth.",
         ],
-        // Lighthouse scores deliberately omitted. TODO(confirm) re-run an audit before showing any.
       },
     },
     {

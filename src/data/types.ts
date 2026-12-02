@@ -20,16 +20,25 @@ export interface ProjectDetails {
   challenges?: string[];
 }
 
+export interface Lighthouse {
+  performance: number;
+  accessibility: number;
+  bestPractices: number;
+  seo: number;
+  agenticBrowsing?: string;
+}
+
 export interface Project {
-  id: string; // kebab-case, also used by the terminal: `open <id>`
+  id: string;
   name: string;
   summary: string;
   category: string;
   status: ProjectStatus;
   featured: boolean;
   role?: string;
-  skills: string[]; // Skill ids
-  image?: string; // path under /public
+  skills: string[]; 
+  image?: string; 
+  lighthouse?: Lighthouse;
   liveUrl?: string;
   githubUrl?: string;
   details: ProjectDetails;
@@ -39,7 +48,7 @@ export interface Experience {
   id: string;
   role: string;
   organization: string;
-  start: string; // "YYYY-MM"
+  start: string;
   end: string | "present";
   kind: "engineering" | "business";
   summary: string;
@@ -65,7 +74,7 @@ export interface Profile {
 }
 
 export interface About {
-  story: string[]; // paragraphs
+  story: string[];
   approach: string[];
 }
 
@@ -76,7 +85,7 @@ export interface SocialLink {
 }
 
 export interface Resume {
-  file: string; // e.g. "/lalman-resume.pdf"
+  file: string;
   fileName: string;
 }
 
@@ -84,7 +93,7 @@ export type CommandCategory = "explore" | "work" | "links" | "fun";
 
 export interface CommandDef {
   name: string;
-  description: string; // plain English, shown in the Command Guide
+  description: string;
   examples: string[];
   category: CommandCategory;
 }
