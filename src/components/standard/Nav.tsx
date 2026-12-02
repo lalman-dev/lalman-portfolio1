@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useScroll } from "framer-motion";
 import { ModeSwitch } from "@/components/shared/ModeSwitch";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { SECTIONS, SECTION_IDS } from "./sections";
@@ -8,6 +9,7 @@ import { SECTIONS, SECTION_IDS } from "./sections";
 export function Nav() {
   const active = useActiveSection(SECTION_IDS);
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -90,6 +92,11 @@ export function Nav() {
         </div>
       </nav>
 
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleX: scrollYProgress }}
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-gold"
+      />
       {open && (
         <ul
           id="mobile-menu"

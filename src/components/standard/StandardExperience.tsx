@@ -1,4 +1,5 @@
 import { About } from "./About";
+import { ConsoleGreeting } from "./ConsoleGreeting";
 import { ContactSection } from "./ContactSection";
 import { ExperienceSection } from "./ExperienceSection";
 import { Hero } from "./Hero";
@@ -20,20 +21,36 @@ export function StandardExperience() {
       >
         Skip to content
       </a>
+      <ConsoleGreeting />
       <Nav />
 
       <main id="main">
         <Hero />
 
-        <SectionShell id="work" index={index("work")} title="Selected Work">
+        <SectionShell
+          id="work"
+          index={index("work")}
+          title="Selected Work"
+          tag="SelectedWork"
+        >
           <Work />
         </SectionShell>
 
-        <SectionShell id="about" index={index("about")} title="About">
+        <SectionShell
+          id="about"
+          index={index("about")}
+          title="About"
+          tag="About"
+        >
           <About />
         </SectionShell>
 
-        <SectionShell id="stack" index={index("stack")} title="Stack">
+        <SectionShell
+          id="stack"
+          index={index("stack")}
+          title="Stack"
+          tag="Stack"
+        >
           <Stack />
         </SectionShell>
 
@@ -41,6 +58,7 @@ export function StandardExperience() {
           id="experience"
           index={index("experience")}
           title="Experience"
+          tag="Experience"
         >
           <ExperienceSection />
         </SectionShell>
