@@ -18,7 +18,7 @@ export const portfolio: Portfolio = {
       "Self-taught developer with a civil engineering background. I work mostly in React, Next.js and TypeScript, with Node.js and MongoDB behind them, and I have built interfaces on top of OpenAI and Anthropic APIs.",
     location: "Dubai, UAE",
     email: "lalman.dev7@gmail.com",
-    // image: TODO(confirm) final portrait path. Hero uses a placeholder until then.
+    image: "/images/lalman-hero.webp",
     // availability: TODO(confirm) is "Available immediately" still accurate?
   },
 
