@@ -22,13 +22,11 @@ export const portfolio: Portfolio = {
     availability: "Available immediately",
   },
 
-  // DRAFT copy. Edit in your own voice before it goes live.
   about: {
     story: [
       "I started in civil engineering, where you learn to think about constraints, load and failure before anything gets built. That habit followed me into software.",
       "Before writing code for a living, I worked in sales at an edtech company. Talking to customers and answering for a target taught me to communicate clearly and to take responsibility for results.",
-      "I taught myself web development by building: HTML and CSS first, then React, TypeScript and Next.js, then Node.js and MongoDB. Most of what I know comes from shipping projects and fixing what broke.",
-      // TODO(confirm) conservative start date for web development learning.
+      "I started teaching myself web development in 2024, while still working in sales: HTML and CSS first, then React, TypeScript and Next.js, then Node.js and MongoDB. Most of what I know comes from shipping projects and fixing what broke.",
     ],
     approach: [
       "Semantic HTML, keyboard support and sensible loading and error states are the baseline, not polish.",
@@ -85,7 +83,6 @@ export const portfolio: Portfolio = {
           "Multi-agent workflows are hard to follow: parallel tasks, retries and streamed output leave you guessing what the system is doing.",
         approach:
           "A demo research agent working through filings and earnings data, with every task state shown as it changes. The agent is simulated.",
-        // TODO(confirm) is the deployed version still driven by the mock emitter?
         // Event-sourcing replay, DAG view and SSE backend are in progress: add only once live.
         decisions: [
           "A pure reducer models parallel task groups, retries and cancellations as event transitions, so the UI always matches execution order.",
@@ -241,7 +238,6 @@ export const portfolio: Portfolio = {
       featured: false,
       role: "Independent web developer",
       skills: [],
-      // TODO(confirm) stack, and what exactly you built.
       image: "/images/projects/sunrise-furniture.jpg",
       liveUrl: "https://www.sunrisefurnitures.com/",
       details: {
@@ -255,8 +251,7 @@ export const portfolio: Portfolio = {
   experience: [
     {
       id: "flyrank",
-      // TODO(confirm) exact title: "Frontend Software Engineer Intern" vs the old site's "Frontend AI Engineer Intern".
-      role: "Frontend Software Engineer Intern",
+      role: "Frontend Software Engineer",
       organization: "FlyRank AI",
       start: "2026-06",
       end: "present",
@@ -264,8 +259,7 @@ export const portfolio: Portfolio = {
       summary:
         "Building AI-powered web features with React, Next.js, TypeScript and Tailwind CSS.",
       highlights: [
-        "Integrating REST APIs and LLM services into the interface.",
-        // TODO(confirm) streaming interfaces / structured output handling: accurate?
+        "Integrating REST APIs and LLM services, including streaming responses and structured AI output rendering.",
       ],
     },
     {
@@ -273,7 +267,7 @@ export const portfolio: Portfolio = {
       role: "Business Development Associate (Sales)",
       organization: "Skillworld Academy Edtech Pvt. Ltd.",
       start: "2024-03",
-      end: "2026-06",
+      end: "2026-08",
       kind: "business",
       summary:
         "Customer-facing sales role at an edtech company, working against targets.",
@@ -289,7 +283,7 @@ export const portfolio: Portfolio = {
       id: "btech-civil",
       degree: "B.Tech, Civil Engineering",
       year: "2020",
-      // institution: TODO(confirm)
+      institution: "Dr. APJ Abdul Kalam Technical University, Lucknow",
     },
   ],
 
@@ -301,13 +295,11 @@ export const portfolio: Portfolio = {
     },
     { id: "github", label: "GitHub", url: "https://github.com/lalman-dev" },
     { id: "email", label: "Email", url: "mailto:lalman.dev7@gmail.com" },
-    // X omitted: TODO(confirm) the handle and that the account suits a professional site.
   ],
 
   resume: {
     file: "/lalman-resume.pdf",
     fileName: "lalman-resume.pdf",
-    // TODO(confirm) the PDF in /public is your current version.
   },
 
   commands: [
