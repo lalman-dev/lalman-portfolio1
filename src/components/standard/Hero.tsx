@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { ModeLink } from "@/components/shared/ModeTransition";
 import { CodeHint } from "./CodeHint";
+import { GoldDust } from "./GoldDust";
+import { Magnetic } from "./Magnetic";
 import { HeroVisual } from "./HeroVisual";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -57,6 +59,7 @@ export function Hero() {
         aria-hidden="true"
         className="scroll-cue absolute bottom-0 left-1/2 z-10 hidden lg:block"
       />
+      <GoldDust className="pointer-events-none absolute inset-0 z-[1] h-full w-full" />
       <CodeHint />
 
       <div className="relative z-10 mx-auto w-full max-w-[1400px]">
@@ -108,12 +111,14 @@ export function Hero() {
           className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4"
           {...rise(1.5)}
         >
-          <a
-            href="#work"
-            className="bg-gold px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-obsidian transition-colors duration-[var(--dur-fast)] hover:bg-ivory"
-          >
-            Explore projects
-          </a>
+          <Magnetic>
+            <a
+              href="#work"
+              className="btn-sheen inline-block bg-gold px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-obsidian transition-colors duration-[var(--dur-fast)] hover:bg-ivory"
+            >
+              Explore projects
+            </a>
+          </Magnetic>
           <a
             href={resume.file}
             download={resume.fileName}
