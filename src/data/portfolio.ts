@@ -19,7 +19,7 @@ export const portfolio: Portfolio = {
     location: "Dubai, UAE",
     email: "lalman.dev7@gmail.com",
     image: "/images/lalman-hero.webp",
-    // availability: TODO(confirm) is "Available immediately" still accurate?
+    availability: "Available immediately",
   },
 
   // DRAFT copy. Edit in your own voice before it goes live.
@@ -77,7 +77,7 @@ export const portfolio: Portfolio = {
       featured: true,
       role: "Design and development",
       skills: ["react", "typescript", "tailwind", "vite"],
-      // image: TODO add /images/projects/agent-visualizer.webp once captured
+      image: "/images/projects/agent-visualizer.jpg",
       liveUrl: "https://agent-visualizer.vercel.app/",
       githubUrl: "https://github.com/lalman-dev/agent-visualizer",
       details: {
@@ -112,7 +112,7 @@ export const portfolio: Portfolio = {
         "vitest",
         "playwright",
       ],
-      // image: TODO add /images/projects/capital-governance-forum.webp
+      image: "/images/projects/capital-governance-forum.jpg",
       liveUrl: "https://capital-governance-forum.vercel.app",
       // githubUrl: TODO(confirm) repo URL, or leave private.
       // TODO(confirm) OK to show publicly? Event details were confidential. Name the employer or not?
@@ -148,7 +148,7 @@ export const portfolio: Portfolio = {
         "framer-motion",
         "vercel",
       ],
-      // image: TODO add /images/projects/ryvo.webp
+      image: "/images/projects/ryvo.jpg",
       liveUrl: "https://ryvo-lux.vercel.app/",
       githubUrl: "https://github.com/lalman-dev/ryvo",
       details: {
@@ -183,7 +183,7 @@ export const portfolio: Portfolio = {
         "openai",
         "jwt",
       ],
-      // image: TODO add /images/projects/ai-resume-studio.webp
+      image: "/images/projects/ai-resume-studio.jpg",
       liveUrl: "https://ai-resume-studio-snowy.vercel.app/",
       githubUrl: "https://github.com/lalman-dev/AI-Resume-Studio",
       details: {
@@ -217,7 +217,7 @@ export const portfolio: Portfolio = {
         "framer-motion",
         "rest-api",
       ],
-      // image: TODO add /images/projects/hacker-news-portal.webp
+      image: "/images/projects/hacker-news-portal.jpg",
       liveUrl: "https://hn-news-two.vercel.app/",
       githubUrl: "https://github.com/lalman-dev/hn-news",
       details: {
@@ -242,7 +242,7 @@ export const portfolio: Portfolio = {
       role: "Independent web developer",
       skills: [],
       // TODO(confirm) stack, and what exactly you built.
-      // image: TODO add /images/projects/sunrise-furniture.webp. No source access, live site only.
+      image: "/images/projects/sunrise-furniture.jpg",
       liveUrl: "https://www.sunrisefurnitures.com/",
       details: {
         problem: "A furniture retailer needed a website for its business.",
