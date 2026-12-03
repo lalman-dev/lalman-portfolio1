@@ -3,16 +3,8 @@
 import { useState } from "react";
 import type { PointerEvent } from "react";
 import { portfolio } from "@/data/portfolio";
-import type { SkillGroup } from "@/data/types";
+import { SKILL_LAYERS } from "@/data/labels";
 import { Reveal } from "@/components/shared/Reveal";
-
-const LAYERS: { group: SkillGroup; label: string }[] = [
-  { group: "frontend", label: "Interface" },
-  { group: "backend", label: "Server" },
-  { group: "database", label: "Data" },
-  { group: "ai", label: "AI" },
-  { group: "tools", label: "Tooling" },
-];
 
 type Focus = { kind: "skill" | "project"; id: string };
 
@@ -120,7 +112,7 @@ export function Stack() {
       </Reveal>
 
       <div className="mt-14">
-        {LAYERS.map((layer, i) => {
+        {SKILL_LAYERS.map((layer, i) => {
           const items = skills.filter((s) => s.group === layer.group);
           return (
             <Reveal
