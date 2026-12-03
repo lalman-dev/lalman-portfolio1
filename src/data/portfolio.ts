@@ -370,6 +370,12 @@ export const portfolio: Portfolio = {
       category: "explore",
     },
     {
+      name: "exit",
+      description: "Leave Developer Mode and return to the standard site.",
+      examples: ["exit"],
+      category: "explore",
+    },
+    {
       name: "projects",
       description: "See my projects. Filter by featured or by technology.",
       examples: ["projects", "projects --featured", "projects --stack Next.js"],
