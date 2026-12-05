@@ -107,8 +107,8 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
 // ---------- help ----------
 
-const CATEGORY_ORDER: CommandCategory[] = ["explore", "work", "links", "fun"];
-const CATEGORY_LABEL: Record<CommandCategory, string> = {
+export const CATEGORY_ORDER: CommandCategory[] = ["explore", "work", "links", "fun"];
+export const CATEGORY_LABEL: Record<CommandCategory, string> = {
   explore: "Explore",
   work: "Work",
   links: "Links",
