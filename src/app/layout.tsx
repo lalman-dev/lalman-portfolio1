@@ -21,9 +21,9 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lalman.dev"),
   title: "Lalman",
   description: "Portfolio of Lalman, a frontend-focused full-stack developer.",
-  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({
