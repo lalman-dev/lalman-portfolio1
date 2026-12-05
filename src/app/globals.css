@@ -293,3 +293,34 @@ body {
     display: none;
   }
 }
+
+/* Developer mode */
+:root {
+  --dev-panel: #0d1318;
+  --dev-line: #18232b;
+  --dev-dim: #6f8794;
+  --dev-bright: #e8f6f1;
+  --dev-ok: #86efac;
+  --dev-warn: #fbbf24;
+  --dev-err: #f87171;
+}
+
+@theme inline {
+  --color-dev-panel: var(--dev-panel);
+  --color-dev-line: var(--dev-line);
+  --color-dev-dim: var(--dev-dim);
+  --color-dev-bright: var(--dev-bright);
+  --color-dev-ok: var(--dev-ok);
+  --color-dev-warn: var(--dev-warn);
+  --color-dev-err: var(--dev-err);
+}
+
+.dev-root ::selection {
+  background: var(--dev-accent);
+  color: var(--dev-bg);
+}
+
+.dev-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dev-line) transparent;
+}
