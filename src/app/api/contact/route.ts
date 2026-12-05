@@ -53,8 +53,20 @@ export async function POST(req: Request) {
   const templateId = process.env.EMAILJS_TEMPLATE_ID;
   const publicKey = process.env.EMAILJS_PUBLIC_KEY;
   const privateKey = process.env.EMAILJS_PRIVATE_KEY;
-  if (!serviceId || !templateId || !publicKey || !privateKey) {
-    console.error("Contact form: EmailJS environment variables are not set");
+  const missing = [
+    ["EMAILJS_SERVICE_ID", serviceId],
+    ["EMAILJS_TEMPLATE_ID", templateId],
+    ["EMAILJS_PUBLIC_KEY", publicKey],
+    ["EMAILJS_PRIVATE_KEY", privateKey],
+  ]
+    .filter(([, value]) => !value)
+    .map(([name]) => name);
+
+  if (missing.length > 0) {
+    console.error(
+      "Contact form: missing environment variables:",
+      missing.join(", "),
+    );
     return NextResponse.json({ error: "not-configured" }, { status: 503 });
   }
 
