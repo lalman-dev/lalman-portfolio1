@@ -49,34 +49,37 @@ export async function POST(req: Request) {
     return NextResponse.json({ errors }, { status: 400 });
   }
 
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!key || !to) {
-    console.error(
-      "Contact form: RESEND_API_KEY or CONTACT_TO_EMAIL is not set",
-    );
+  const serviceId = process.env.EMAILJS_SERVICE_ID;
+  const templateId = process.env.EMAILJS_TEMPLATE_ID;
+  const publicKey = process.env.EMAILJS_PUBLIC_KEY;
+  const privateKey = process.env.EMAILJS_PRIVATE_KEY;
+  if (!serviceId || !templateId || !publicKey || !privateKey) {
+    console.error("Contact form: EmailJS environment variables are not set");
     return NextResponse.json({ error: "not-configured" }, { status: 503 });
   }
 
-  const safeName = input.name.replace(/[\r\n]+/g, " ");
-
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "Portfolio <onboarding@resend.dev>",
-      to: [to],
-      reply_to: input.email,
-      subject: `Portfolio message from ${safeName}`,
-      text: `From: ${safeName} <${input.email}>\n\n${input.message}`,
+      service_id: serviceId,
+      template_id: templateId,
+      user_id: publicKey,
+      accessToken: privateKey,
+      template_params: {
+        from_name: input.name.replace(/[\r\n]+/g, " "),
+        from_email: input.email,
+        message: input.message,
+      },
     }),
   });
 
   if (!res.ok) {
-    console.error("Contact form: Resend responded", res.status);
+    console.error(
+      "Contact form: EmailJS responded",
+      res.status,
+      await res.text(),
+    );
     return NextResponse.json({ error: "send-failed" }, { status: 502 });
   }
 
