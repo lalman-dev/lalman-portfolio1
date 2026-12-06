@@ -324,3 +324,55 @@ body {
   scrollbar-width: thin;
   scrollbar-color: var(--dev-line) transparent;
 }
+
+/* Developer mode: macOS Terminal look. Later declarations override the earlier dev tokens. */
+:root {
+  --dev-desktop: #0f0f11;
+  --dev-bg: #171717;
+  --dev-panel: #1d1d1f;
+  --dev-titlebar: #2c2c2e;
+  --dev-titlebar-off: #242426;
+  --dev-line: #3a3a3c;
+  --dev-fg: #e5e5e7;
+  --dev-bright: #f5f5f7;
+  --dev-dim: #98989d;
+  --dev-accent: #6cb6ff;
+  --dev-ok: #6fcf7f;
+  --dev-warn: #e5c07b;
+  --dev-err: #ff7b72;
+
+  --tl-close: #ff5f57;
+  --tl-min: #febc2e;
+  --tl-zoom: #28c840;
+  --tl-off: #4d4d50;
+}
+
+@theme inline {
+  --color-dev-desktop: var(--dev-desktop);
+  --color-dev-titlebar: var(--dev-titlebar);
+  --color-dev-titlebar-off: var(--dev-titlebar-off);
+  --font-term:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono",
+    Consolas, "Liberation Mono", monospace;
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI",
+    sans-serif;
+}
+
+.dev-desktop {
+  background: radial-gradient(
+    120% 90% at 15% 0%,
+    #1a1a1d 0%,
+    var(--dev-desktop) 62%
+  );
+}
+
+.dev-root ::selection {
+  background: rgba(108, 182, 255, 0.35);
+  color: var(--dev-bright);
+}
+
+.term-caret {
+  caret-color: #d4d4d8;
+  caret-shape: block;
+}
