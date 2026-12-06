@@ -12,15 +12,24 @@ function Harness() {
 }
 
 const log = () => screen.getByRole("log").textContent ?? "";
-const input = () => screen.getByLabelText("Terminal command input") as HTMLInputElement;
+const input = () =>
+  screen.getByLabelText("Terminal command input") as HTMLInputElement;
 
 beforeEach(() => {
-  window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia;
+  window.matchMedia = vi
+    .fn()
+    .mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia;
 });
 
 afterEach(cleanup);
 
 describe("Terminal", () => {
+  it("states that the session is simulated", () => {
+    render(<Harness />);
+    expect(document.body.textContent).toContain(
+      "simulated session, not a real shell",
+    );
+  });
   it("runs a command on Enter and clears the input", async () => {
     const user = userEvent.setup();
     render(<Harness />);
@@ -37,7 +46,7 @@ describe("Terminal", () => {
     await user.type(input(), "nope{Enter}");
 
     expect(log()).toContain("command not found: nope");
-    expect(screen.getByText("✗ 127")).toBeTruthy();
+    expect(log()).toContain("lalman@portfolio ~ % nope");
   });
 
   it("recalls history with ArrowUp and restores the draft with ArrowDown", async () => {
@@ -96,6 +105,6 @@ describe("Terminal", () => {
     const user = userEvent.setup();
     render(<Harness />);
     await user.click(screen.getAllByRole("button", { name: "projects" })[0]);
-    expect(log()).toContain("lalman@portfolio:~$ projects");
+    expect(log()).toContain("lalman@portfolio ~ % projects");
   });
 });
