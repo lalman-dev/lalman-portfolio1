@@ -12,14 +12,23 @@ const TONE: Record<Tone, string> = {
 const interactive =
   "cursor-pointer underline decoration-dev-line decoration-1 underline-offset-4 transition-colors hover:decoration-current";
 
+/** Narrow screens: collapse column padding so lines wrap instead of scrolling. */
+const squash = (text: string, first: boolean) =>
+  !first && /^ {2,}$/.test(text) ? " " : text.replace(/(\S) {2,}/g, "$1 ");
+
 function SegmentView({
   segment,
   onRun,
+  compact,
+  first,
 }: {
   segment: Segment;
   onRun: (command: string) => void;
+  compact: boolean;
+  first: boolean;
 }) {
-  const { text, tone, run, href } = segment;
+  const { tone, run, href } = segment;
+  const text = compact ? squash(segment.text, first) : segment.text;
   const color = tone ? TONE[tone] : "";
 
   if (run) {
@@ -53,9 +62,11 @@ function SegmentView({
 export function OutputLine({
   line,
   onRun,
+  compact = false,
 }: {
   line: Line;
   onRun: (command: string) => void;
+  compact?: boolean;
 }) {
   const empty = line.length === 0 || line.every((s) => s.text === "");
   return (
@@ -63,7 +74,13 @@ export function OutputLine({
       {empty
         ? "\u00a0"
         : line.map((segment, i) => (
-            <SegmentView key={i} segment={segment} onRun={onRun} />
+            <SegmentView
+              key={i}
+              segment={segment}
+              onRun={onRun}
+              compact={compact}
+              first={i === 0}
+            />
           ))}
     </div>
   );

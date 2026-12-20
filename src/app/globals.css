@@ -160,6 +160,11 @@ body {
   animation: scroll-cue 2.4s var(--ease-out) infinite;
 }
 
+.btn-sheen,
+.scroll-cue {
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue {
     animation: none;
@@ -203,36 +208,6 @@ body {
   );
 }
 
-/* One-time scan pass over the portrait */
-@keyframes scan-pass {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  12%,
-  88% {
-    opacity: 1;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 0;
-  }
-}
-
-.scan {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-bottom: 1px solid var(--gold);
-  box-shadow: 0 1px 24px 2px rgba(184, 155, 94, 0.35);
-  background: linear-gradient(
-    to bottom,
-    transparent 80%,
-    rgba(184, 155, 94, 0.08)
-  );
-  animation: scan-pass 2.2s var(--ease-out) 1.2s both;
-}
-
 /* Code caret */
 @keyframes caret-blink {
   0%,
@@ -256,9 +231,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scan {
-    display: none;
-  }
   .caret {
     animation: none;
   }
@@ -375,4 +347,202 @@ body {
 .term-caret {
   caret-color: #d4d4d8;
   caret-shape: block;
+}
+/* Project dialog entrance */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.project-dialog[open] {
+  animation: dialog-in 420ms var(--ease-out) both;
+}
+
+.project-dialog[open]::backdrop {
+  animation: backdrop-in 320ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open],
+  .project-dialog[open]::backdrop {
+    animation: none;
+  }
+}
+
+/* Developer mode polish */
+.dev-root :focus-visible {
+  outline: 1px solid var(--dev-accent);
+  outline-offset: 2px;
+}
+
+.dev-root button,
+.dev-root a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes win-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.term-entry {
+  animation: term-in 160ms var(--ease-out) both;
+}
+
+.panel-in {
+  animation: panel-in 240ms var(--ease-out) both;
+}
+
+@media (min-width: 1024px) {
+  .win-in {
+    animation: win-in 280ms var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-entry,
+  .panel-in,
+  .win-in {
+    animation: none;
+  }
+}
+
+/* Hero scene: real 3D only where a fine pointer can drive it; touch gets a flat layered stack */
+@media (hover: hover) and (pointer: fine) {
+  .hero-persp {
+    perspective: 1600px;
+  }
+  .hero-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 74% 36%,
+      rgba(120, 76, 24, 0.38),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 8% 100%,
+      rgba(60, 38, 12, 0.35),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 120% 90% at 50% 50%,
+      transparent 55%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+}
+
+.hero-halo {
+  background: radial-gradient(
+    ellipse 52% 58% at 66% 34%,
+    rgba(236, 176, 92, 0.3),
+    rgba(170, 112, 44, 0.12) 48%,
+    transparent 72%
+  );
+}
+
+.hero-beam {
+  background: linear-gradient(
+    205deg,
+    rgba(226, 196, 130, 0.18) 0%,
+    rgba(226, 196, 130, 0.07) 28%,
+    transparent 55%
+  );
+}
+
+@keyframes hero-sweep {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(300%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.hero-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(226, 196, 130, 0.16),
+    transparent
+  );
+  animation: hero-sweep 2.2s var(--ease-out) 1s both;
+}
+
+@keyframes name-glow {
+  0% {
+    text-shadow: 0 0 0 rgba(226, 196, 130, 0);
+  }
+  40% {
+    text-shadow: 0 0 60px rgba(226, 196, 130, 0.45);
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(226, 196, 130, 0);
+  }
+}
+
+.hero-name {
+  animation: name-glow 2.6s ease-out 1.7s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sweep {
+    display: none;
+  }
+  .hero-name {
+    animation: none;
+  }
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/shared/Reveal";
+import { GoldRule, MaskReveal, Reveal } from "@/components/shared/Reveal";
 
 export function SectionShell({
   id,
@@ -21,14 +21,17 @@ export function SectionShell({
       className="scroll-mt-16 border-t border-line px-6 py-28 sm:px-12"
     >
       <div className="mx-auto max-w-[1400px]">
-        <p aria-hidden="true" className="eyebrow">
-          {index} / {`<${tag} />`}
-        </p>
         <Reveal>
-          <h2 id={`${id}-title`} className="display mt-6 text-5xl sm:text-7xl">
+          <p aria-hidden="true" className="eyebrow">
+            {index} / {`<${tag} />`}
+          </p>
+        </Reveal>
+        <MaskReveal className="mt-6" delay={0.08}>
+          <h2 id={`${id}-title`} className="display text-5xl sm:text-7xl">
             {title}
           </h2>
-        </Reveal>
+        </MaskReveal>
+        <GoldRule className="mt-8 w-20" delay={0.35} />
         {children}
       </div>
     </section>

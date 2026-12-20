@@ -26,7 +26,7 @@ export function ExperienceSection() {
               <div className="lg:col-span-4">
                 <p className="display text-3xl sm:text-4xl">
                   {formatMonth(x.start)}
-                  <span className="text-ivory/30"> — </span>
+                  <span className="text-ivory/60"> — </span>
                   {formatMonth(x.end)}
                 </p>
                 {duration && (

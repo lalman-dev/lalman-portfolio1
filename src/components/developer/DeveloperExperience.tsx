@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   ModeLink,
   useModeTransition,
@@ -8,28 +8,50 @@ import {
 import type { Effect } from "@/lib/terminal/types";
 import { CommandGuide } from "./CommandGuide";
 import { download, openUrl } from "./effects";
+import { GuideSheet } from "./GuideSheet";
 import { MacWindow } from "./MacWindow";
 import { ProjectPanel } from "./ProjectPanel";
 import { Terminal, type TerminalSize } from "./Terminal";
 import { useTerminal } from "./useTerminal";
 
 type Side = "guide" | "project";
-type MobileView = "terminal" | "side";
 
 const tab = (active: boolean) =>
-  `px-4 py-2 text-xs transition-colors ${
+  `px-4 py-2 text-xs transition-colors max-lg:min-h-11 ${
     active
       ? "border-b border-dev-accent text-dev-bright"
       : "border-b border-transparent text-dev-dim hover:text-dev-fg"
   }`;
 
+const isNarrow = () => window.matchMedia("(max-width: 1023px)").matches;
+
 export function DeveloperExperience() {
   const go = useModeTransition();
   const [projectId, setProjectId] = useState<string | null>(null);
   const [side, setSide] = useState<Side>("guide");
-  const [mobileView, setMobileView] = useState<MobileView>("terminal");
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const [size, setSize] = useState<TerminalSize | null>(null);
+
+  // Follow the visual viewport so the on-screen keyboard never covers the prompt.
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const root = document.documentElement;
+    const sync = () => {
+      root.style.setProperty("--dev-vh", `${vv.height}px`);
+      root.style.setProperty("--dev-vt", `${vv.offsetTop}px`);
+    };
+    sync();
+    vv.addEventListener("resize", sync);
+    vv.addEventListener("scroll", sync);
+    return () => {
+      vv.removeEventListener("resize", sync);
+      vv.removeEventListener("scroll", sync);
+      root.style.removeProperty("--dev-vh");
+      root.style.removeProperty("--dev-vt");
+    };
+  }, []);
 
   const onEffect = useCallback(
     (effect: Effect) => {
@@ -43,6 +65,7 @@ export function DeveloperExperience() {
         case "open-project":
           setProjectId(effect.id);
           setSide("project");
+          if (isNarrow()) setSheetOpen(true);
           break;
         case "switch-mode":
           go(effect.mode);
@@ -57,16 +80,69 @@ export function DeveloperExperience() {
   const terminal = useTerminal(onEffect);
 
   const runFromSide = (command: string) => {
-    setMobileView("terminal");
+    setSheetOpen(false);
     terminal.run(command);
   };
+
+  const closeSheet = useCallback(() => setSheetOpen(false), []);
 
   const activeSide: Side =
     side === "project" && projectId ? "project" : "guide";
 
+  const sideBody = (
+    <>
+      <div
+        role="tablist"
+        aria-label="Guide and documents"
+        className="flex shrink-0 border-b border-dev-line bg-dev-panel"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSide === "guide"}
+          onClick={() => setSide("guide")}
+          className={tab(activeSide === "guide")}
+        >
+          Guide
+        </button>
+        {projectId && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeSide === "project"}
+            onClick={() => setSide("project")}
+            className={tab(activeSide === "project")}
+          >
+            {projectId}
+          </button>
+        )}
+      </div>
+
+      <div
+        key={activeSide}
+        role="tabpanel"
+        className="panel-in dev-scroll min-h-0 flex-1 overflow-y-auto bg-dev-panel"
+      >
+        {activeSide === "project" && projectId ? (
+          <ProjectPanel
+            projectId={projectId}
+            onClose={() => {
+              setProjectId(null);
+              setSide("guide");
+            }}
+            onRun={runFromSide}
+          />
+        ) : (
+          <CommandGuide onRun={runFromSide} />
+        )}
+      </div>
+    </>
+  );
+
   return (
-    <div className="dev-root dev-desktop flex h-dvh flex-col font-ui text-dev-fg">
-      <header className="flex shrink-0 items-center justify-between px-5 py-3 text-xs text-dev-dim">
+    <main className="dev-root dev-desktop fixed inset-x-0 top-[var(--dev-vt,0px)] flex h-[var(--dev-vh,100dvh)] flex-col overflow-hidden pt-[env(safe-area-inset-top)] font-ui text-dev-fg lg:static lg:h-dvh lg:pt-0">
+      <h1 className="sr-only">Lalman, developer mode</h1>
+      <header className="hidden shrink-0 items-center justify-between px-5 py-3 text-xs text-dev-dim lg:flex">
         <p>
           lalman.dev <span className="opacity-70">/ developer</span>
         </p>
@@ -91,7 +167,18 @@ export function DeveloperExperience() {
             onZoom={() => setZoomed((z) => !z)}
             zoomed={zoomed}
             bodyClassName="font-term"
-            className={`${mobileView === "terminal" ? "flex" : "hidden"} min-w-0 flex-1 lg:flex`}
+            className="flex min-w-0 flex-1"
+            action={
+              <button
+                type="button"
+                onClick={() => setSheetOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={sheetOpen}
+                className="min-h-8 rounded-md border border-dev-line px-3 text-[12px] text-dev-fg/85 transition-colors active:bg-dev-line lg:hidden"
+              >
+                Guide{projectId ? " •" : ""}
+              </button>
+            }
           >
             <Terminal terminal={terminal} onSize={setSize} />
           </MacWindow>
@@ -100,79 +187,22 @@ export function DeveloperExperience() {
             label="Command guide window"
             title="Command guide"
             active={false}
-            className={`${mobileView === "side" ? "flex" : "hidden"} w-full ${
+            className={`win-in hidden w-full ${
               zoomed ? "lg:hidden" : "lg:flex"
             } lg:w-[22rem] lg:shrink-0`}
           >
-            <div
-              role="tablist"
-              aria-label="Guide and documents"
-              className="flex shrink-0 border-b border-dev-line bg-dev-panel"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeSide === "guide"}
-                onClick={() => setSide("guide")}
-                className={tab(activeSide === "guide")}
-              >
-                Guide
-              </button>
-              {projectId && (
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeSide === "project"}
-                  onClick={() => setSide("project")}
-                  className={tab(activeSide === "project")}
-                >
-                  {projectId}
-                </button>
-              )}
-            </div>
-
-            <div
-              role="tabpanel"
-              className="dev-scroll min-h-0 flex-1 overflow-y-auto bg-dev-panel"
-            >
-              {activeSide === "project" && projectId ? (
-                <ProjectPanel
-                  projectId={projectId}
-                  onClose={() => {
-                    setProjectId(null);
-                    setSide("guide");
-                  }}
-                  onRun={runFromSide}
-                />
-              ) : (
-                <CommandGuide onRun={runFromSide} />
-              )}
-            </div>
+            {sideBody}
           </MacWindow>
         </div>
       </div>
 
-      <nav
-        aria-label="View"
-        className="flex shrink-0 border-t border-dev-line bg-dev-panel text-xs lg:hidden"
+      <GuideSheet
+        open={sheetOpen}
+        onClose={closeSheet}
+        title={activeSide === "project" ? "Project" : "Command guide"}
       >
-        <button
-          type="button"
-          aria-pressed={mobileView === "terminal"}
-          onClick={() => setMobileView("terminal")}
-          className={`flex-1 py-3 ${mobileView === "terminal" ? "text-dev-bright" : "text-dev-dim"}`}
-        >
-          Terminal
-        </button>
-        <button
-          type="button"
-          aria-pressed={mobileView === "side"}
-          onClick={() => setMobileView("side")}
-          className={`flex-1 py-3 ${mobileView === "side" ? "text-dev-bright" : "text-dev-dim"}`}
-        >
-          Guide{projectId ? " · project •" : ""}
-        </button>
-      </nav>
-    </div>
+        {sideBody}
+      </GuideSheet>
+    </main>
   );
 }

@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { portfolio } from "@/data/portfolio";
 import { Terminal } from "./Terminal";
 import { useTerminal } from "./useTerminal";
+import { mockMatchMedia } from "@/test/matchMedia";
 
 function Harness() {
   const terminal = useTerminal(() => {});
@@ -16,9 +17,7 @@ const input = () =>
   screen.getByLabelText("Terminal command input") as HTMLInputElement;
 
 beforeEach(() => {
-  window.matchMedia = vi
-    .fn()
-    .mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia;
+  window.matchMedia = mockMatchMedia();
 });
 
 afterEach(cleanup);

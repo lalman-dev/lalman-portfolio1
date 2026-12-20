@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { getSkill, portfolio } from "@/data/portfolio";
 
 type Tone = "kw" | "id" | "str" | "pun" | "com";

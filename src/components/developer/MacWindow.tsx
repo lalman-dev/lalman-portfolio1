@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-const LIGHT = "h-3 w-3 shrink-0 rounded-full border border-black/25";
+const LIGHT = "relative h-3 w-3 shrink-0 rounded-full border border-black/25";
 
 function Glyph({ children }: { children: ReactNode }) {
   return (
@@ -26,6 +26,8 @@ export interface MacWindowProps {
   /** Green light. Desktop only; omit for a static light. */
   onZoom?: () => void;
   zoomed?: boolean;
+  /** Right side of the title bar (mobile Guide button). */
+  action?: ReactNode;
   className?: string;
   bodyClassName?: string;
   children: ReactNode;
@@ -38,6 +40,7 @@ export function MacWindow({
   onClose,
   onZoom,
   zoomed = false,
+  action,
   className = "",
   bodyClassName = "",
   children,
@@ -49,10 +52,10 @@ export function MacWindow({
   return (
     <section
       aria-label={label}
-      className={`min-h-0 flex-col overflow-hidden border border-dev-line bg-dev-bg lg:rounded-[10px] lg:shadow-[0_22px_70px_rgba(0,0,0,0.6)] ${className}`}
+      className={`min-h-0 flex-col overflow-hidden border border-dev-line max-lg:border-0 bg-dev-bg lg:rounded-[10px] lg:shadow-[0_22px_70px_rgba(0,0,0,0.6)] ${className}`}
     >
       <div
-        className={`relative flex h-7 shrink-0 items-center border-b border-black/60 px-3 ${
+        className={`relative flex h-11 shrink-0 items-center border-b border-black/60 px-3 lg:h-7 ${
           active ? "bg-dev-titlebar" : "bg-dev-titlebar-off"
         }`}
       >
@@ -64,7 +67,7 @@ export function MacWindow({
               aria-label="Close window and return to Standard mode"
               title="Close"
               style={paint("--tl-close")}
-              className={`${LIGHT} group flex items-center justify-center`}
+              className={`${LIGHT} group flex items-center justify-center before:absolute before:-inset-2.5 before:content-[''] lg:before:hidden`}
             >
               <Glyph>
                 <path
@@ -122,12 +125,18 @@ export function MacWindow({
         </div>
 
         <p
-          className={`pointer-events-none absolute inset-x-24 truncate text-center font-ui text-[12px] ${
+          className={`pointer-events-none absolute inset-x-20 truncate lg:inset-x-24 text-center font-ui text-[12px] ${
             active ? "text-dev-fg/75" : "text-dev-dim"
           }`}
         >
           {title}
         </p>
+
+        {action && (
+          <div className="relative z-10 ml-auto flex items-center">
+            {action}
+          </div>
+        )}
       </div>
 
       <div className={`flex min-h-0 flex-1 flex-col ${bodyClassName}`}>

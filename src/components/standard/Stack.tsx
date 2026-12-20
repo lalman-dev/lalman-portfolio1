@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { PointerEvent } from "react";
 import { portfolio } from "@/data/portfolio";
 import { SKILL_LAYERS } from "@/data/labels";
-import { Reveal } from "@/components/shared/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/shared/Reveal";
 
 type Focus = { kind: "skill" | "project"; id: string };
 
@@ -121,17 +121,22 @@ export function Stack() {
               className="grid gap-x-8 gap-y-4 border-t border-line py-8 md:grid-cols-[10rem_1fr]"
             >
               <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-gold">
-                <span className="text-ivory/30">
+                <span className="text-ivory/60">
                   {String(i + 1).padStart(2, "0")}
                 </span>{" "}
                 {layer.label}
               </p>
-              <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              <Stagger
+                as="ul"
+                className="flex flex-wrap gap-x-8 gap-y-3"
+                gap={0.05}
+                delay={0.15}
+              >
                 {items.map((s) => {
                   const f: Focus = { kind: "skill", id: s.id };
                   const used = USAGE.get(s.id)?.length ?? 0;
                   return (
-                    <li key={s.id}>
+                    <StaggerItem as="li" key={s.id}>
                       <button
                         type="button"
                         aria-pressed={same(pinned, f)}
@@ -139,8 +144,16 @@ export function Stack() {
                         onFocus={() => setHover(f)}
                         onBlur={() => setHover(null)}
                         onClick={() => toggle(f)}
-                        className={`font-display text-2xl transition-colors duration-[var(--dur-fast)] sm:text-3xl ${tone[skillState(s.id)]}`}
+                        className={`relative font-display text-2xl transition-colors duration-[var(--dur-fast)] sm:text-3xl ${tone[skillState(s.id)]}`}
                       >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute inset-x-0 bottom-0 h-px origin-left bg-gold transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] motion-reduce:transition-none ${
+                            skillState(s.id) === "lit"
+                              ? "scale-x-100"
+                              : "scale-x-0"
+                          }`}
+                        />
                         {s.name}
                         {used > 0 && (
                           <>
@@ -157,10 +170,10 @@ export function Stack() {
                           </>
                         )}
                       </button>
-                    </li>
+                    </StaggerItem>
                   );
                 })}
-              </ul>
+              </Stagger>
             </Reveal>
           );
         })}

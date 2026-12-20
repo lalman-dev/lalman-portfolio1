@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { MouseEvent } from "react";
 import type { ChangeEvent, KeyboardEvent } from "react";
 import { portfolio } from "@/data/portfolio";
 import { complete } from "@/lib/terminal/complete";
@@ -33,6 +34,20 @@ const getLoginStamp = () => {
   return loginStamp;
 };
 const getServerStamp = () => "";
+
+const NARROW = "(max-width: 1023px)";
+const subscribeNarrow = (notify: () => void) => {
+  const mq = window.matchMedia(NARROW);
+  mq.addEventListener?.("change", notify);
+  return () => mq.removeEventListener?.("change", notify);
+};
+const getNarrow = () => window.matchMedia(NARROW).matches;
+const getServerNarrow = () => false;
+
+const QUICK = ["whoami", "projects", "skills", "experience", "contact", "help"];
+
+const chipClass =
+  "shrink-0 rounded-full border border-dev-line px-3.5 py-2 text-[13px] text-dev-fg/90 transition-colors active:border-dev-accent active:text-dev-accent";
 
 function bannerLines(login: string): Line[] {
   return [
@@ -70,8 +85,14 @@ function bannerLines(login: string): Line[] {
   ];
 }
 
-function Prompt() {
-  return <span className="select-none">{`${USER} ~ % `}</span>;
+function Prompt({ failed = false }: { failed?: boolean }) {
+  return (
+    <span className="select-none">
+      <span className="text-dev-ok">{USER}</span>{" "}
+      <span className="text-dev-accent">~</span>{" "}
+      <span className={failed ? "text-dev-err" : "text-dev-dim"}>%</span>{" "}
+    </span>
+  );
 }
 
 export function Terminal({
@@ -81,14 +102,20 @@ export function Terminal({
   terminal: TerminalApi;
   onSize?: (size: TerminalSize) => void;
 }) {
-  const { entries, history, run, interrupt, clear } = terminal;
+  const { entries, lastExit, history, run, interrupt, clear } = terminal;
   const login = useSyncExternalStore(subscribe, getLoginStamp, getServerStamp);
+  const narrow = useSyncExternalStore(
+    subscribeNarrow,
+    getNarrow,
+    getServerNarrow,
+  );
   const [value, setValue] = useState("");
   const [hint, setHint] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const probeRef = useRef<HTMLSpanElement>(null);
   const escaped = useRef(false);
+  const chipFocused = useRef(false);
 
   useEffect(() => {
     // Do not pop the keyboard open on touch devices.
@@ -148,6 +175,34 @@ export function Terminal({
     refocus();
   };
 
+  const doTab = () => {
+    const result = complete(value, CTX);
+    if (result.value !== value) {
+      setValue(result.value);
+      history.reset();
+    }
+    setHint(result.options.length > 1 ? result.options : []);
+  };
+
+  const doNext = () => {
+    const next = history.next();
+    if (next !== null) setValue(next);
+  };
+
+  const doPrev = () => {
+    const previous = history.prev(value);
+    if (previous !== null) setValue(previous);
+  };
+
+  // Chips keep the keyboard open when it was open, and never open it when it was not.
+  const rememberFocus = () => {
+    chipFocused.current = document.activeElement === inputRef.current;
+  };
+  const keepFocus = (e: MouseEvent) => e.preventDefault();
+  const afterChip = () => {
+    if (chipFocused.current) inputRef.current?.focus({ preventScroll: true });
+  };
+
   function onChange(e: ChangeEvent<HTMLInputElement>) {
     setValue(e.target.value);
     setHint([]);
@@ -168,8 +223,7 @@ export function Terminal({
 
     if (key === "ArrowUp") {
       e.preventDefault();
-      const previous = history.prev(value);
-      if (previous !== null) setValue(previous);
+      doPrev();
       return;
     }
 
@@ -187,12 +241,7 @@ export function Terminal({
         return;
       }
       e.preventDefault();
-      const result = complete(value, CTX);
-      if (result.value !== value) {
-        setValue(result.value);
-        history.reset();
-      }
-      setHint(result.options.length > 1 ? result.options : []);
+      doTab();
       return;
     }
 
@@ -231,10 +280,11 @@ export function Terminal({
     <section aria-label="Terminal" className="flex min-h-0 flex-1 flex-col">
       <div
         ref={scrollRef}
-        onClick={() => {
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("button,a")) return;
           if (!window.getSelection()?.toString()) inputRef.current?.focus();
         }}
-        className="dev-scroll relative min-h-0 flex-1 overflow-y-auto px-4 py-4 text-base leading-[1.35] sm:px-5 lg:text-[13px]"
+        className="dev-scroll relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 text-[14px] leading-[1.35] sm:px-5 lg:text-[13px]"
       >
         <span
           ref={probeRef}
@@ -246,19 +296,31 @@ export function Terminal({
 
         <div className="mb-4">
           {bannerLines(login).map((l, i) => (
-            <OutputLine key={i} line={l} onRun={runFromOutput} />
+            <OutputLine
+              key={i}
+              line={l}
+              onRun={runFromOutput}
+              compact={narrow}
+            />
           ))}
         </div>
 
         <div role="log" aria-live="polite" aria-relevant="additions">
           {entries.map((entry) => (
-            <div key={entry.id} className="mb-3">
+            <div key={entry.id} className="term-entry mb-3">
               <div className="whitespace-pre-wrap break-words">
-                <Prompt />
+                <Prompt
+                  failed={entry.result !== null && entry.result.exitCode !== 0}
+                />
                 <span className="text-dev-bright">{entry.input}</span>
               </div>
               {entry.result?.lines.map((l, i) => (
-                <OutputLine key={i} line={l} onRun={runFromOutput} />
+                <OutputLine
+                  key={i}
+                  line={l}
+                  onRun={runFromOutput}
+                  compact={narrow}
+                />
               ))}
             </div>
           ))}
@@ -266,7 +328,7 @@ export function Terminal({
 
         <div className="flex items-baseline">
           <label htmlFor="terminal-input" className="shrink-0">
-            <Prompt />
+            <Prompt failed={lastExit !== 0} />
             <span className="sr-only">command</span>
           </label>
           <input
@@ -275,13 +337,19 @@ export function Terminal({
             value={value}
             onChange={onChange}
             onKeyDown={onKeyDown}
+            onFocus={() =>
+              window.setTimeout(() => {
+                const el = scrollRef.current;
+                if (el) el.scrollTop = el.scrollHeight;
+              }, 300)
+            }
             aria-label="Terminal command input"
             autoCapitalize="off"
             autoCorrect="off"
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="send"
-            className="min-w-0 flex-1 bg-transparent text-dev-bright term-caret outline-none"
+            className="min-w-0 flex-1 bg-transparent text-base text-dev-bright term-caret outline-none lg:text-[13px]"
           />
         </div>
 
@@ -292,13 +360,46 @@ export function Terminal({
                 key={option}
                 type="button"
                 onClick={() => pickHint(option)}
-                className="hover:text-dev-accent"
+                className="py-1.5 hover:text-dev-accent lg:py-0"
               >
                 {option}
               </button>
             ))}
           </div>
         )}
+      </div>
+
+      <div
+        role="toolbar"
+        aria-label="Quick commands"
+        className="flex shrink-0 gap-2 overflow-x-auto border-t border-dev-line bg-dev-panel px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 font-ui lg:hidden"
+      >
+        {[
+          { key: "tab", label: "Tab", aria: "Complete (Tab)", act: doTab },
+          { key: "prev", label: "↑", aria: "Previous command", act: doPrev },
+          { key: "next", label: "↓", aria: "Next command", act: doNext },
+          ...QUICK.map((command) => ({
+            key: command,
+            label: command,
+            aria: `Run ${command}`,
+            act: () => run(command),
+          })),
+        ].map((c) => (
+          <button
+            key={c.key}
+            type="button"
+            aria-label={c.aria}
+            className={chipClass}
+            onPointerDown={rememberFocus}
+            onMouseDown={keepFocus}
+            onClick={() => {
+              c.act();
+              afterChip();
+            }}
+          >
+            {c.label}
+          </button>
+        ))}
       </div>
     </section>
   );

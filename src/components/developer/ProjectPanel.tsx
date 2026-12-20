@@ -1,4 +1,8 @@
-import { PROJECT_STATUS_LABEL, getProject, getProjectSkills } from "@/data/portfolio";
+import {
+  PROJECT_STATUS_LABEL,
+  getProject,
+  getProjectSkills,
+} from "@/data/portfolio";
 
 const list = (items: string[]) => (
   <ul className="mt-2 space-y-2">
@@ -13,11 +17,21 @@ const list = (items: string[]) => (
   </ul>
 );
 
-function Block({ label, children }: { label: string; children: React.ReactNode }) {
+function Block({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="mt-6">
-      <h3 className="text-[0.68rem] uppercase tracking-[0.22em] text-dev-dim">{label}</h3>
-      <div className="mt-2 text-xs leading-relaxed text-dev-fg/90">{children}</div>
+      <h3 className="text-[0.68rem] uppercase tracking-[0.22em] text-dev-dim">
+        {label}
+      </h3>
+      <div className="mt-2 text-xs leading-relaxed text-dev-fg/90">
+        {children}
+      </div>
     </div>
   );
 }
@@ -36,6 +50,17 @@ export function ProjectPanel({
 
   const skills = getProjectSkills(project);
   const { details, lighthouse: lh } = project;
+  const scores: [string, string | number][] = lh
+    ? [
+        ["perf", lh.performance],
+        ["a11y", lh.accessibility],
+        ["best practices", lh.bestPractices],
+        ["seo", lh.seo],
+        ...(lh.agenticBrowsing
+          ? [["agentic", lh.agenticBrowsing] as [string, string | number]]
+          : []),
+      ]
+    : [];
 
   return (
     <article aria-labelledby="project-title" className="px-5 py-5">
@@ -46,7 +71,7 @@ export function ProjectPanel({
         <button
           type="button"
           onClick={onClose}
-          className="text-xs text-dev-dim transition-colors hover:text-dev-accent"
+          className="text-xs text-dev-dim transition-colors hover:text-dev-accent max-lg:-mr-2 max-lg:min-h-11 max-lg:px-2"
         >
           close
         </button>
@@ -55,7 +80,9 @@ export function ProjectPanel({
       <h2 id="project-title" className="mt-3 text-lg text-dev-bright">
         {project.name}
       </h2>
-      <p className="mt-2 text-xs leading-relaxed text-dev-fg/90">{project.summary}</p>
+      <p className="mt-2 text-xs leading-relaxed text-dev-fg/90">
+        {project.summary}
+      </p>
 
       {project.role && <Block label="Role">{project.role}</Block>}
       <Block label="Problem">{details.problem}</Block>
@@ -86,13 +113,14 @@ export function ProjectPanel({
 
       {lh && (
         <Block label="Lighthouse">
-          {[
-            `${lh.performance} perf`,
-            `${lh.accessibility} a11y`,
-            `${lh.bestPractices} best practices`,
-            `${lh.seo} seo`,
-            ...(lh.agenticBrowsing ? [`${lh.agenticBrowsing} agentic`] : []),
-          ].join("  ·  ")}
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 lg:grid-cols-2">
+            {scores.map(([label, value]) => (
+              <div key={label} className="flex flex-col-reverse">
+                <dt className="text-[0.68rem] text-dev-dim">{label}</dt>
+                <dd className="text-lg text-dev-bright">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </Block>
       )}
 
@@ -103,7 +131,7 @@ export function ProjectPanel({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded border border-dev-accent px-3 py-1.5 text-dev-accent transition-colors hover:bg-dev-accent hover:text-dev-bg"
+              className="rounded border border-dev-accent px-3 py-1.5 max-lg:py-2.5 text-dev-accent transition-colors hover:bg-dev-accent hover:text-dev-bg"
             >
               live site ↗
             </a>
@@ -113,7 +141,7 @@ export function ProjectPanel({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded border border-dev-line px-3 py-1.5 transition-colors hover:border-dev-accent hover:text-dev-accent"
+              className="rounded border border-dev-line px-3 py-1.5 max-lg:py-2.5 transition-colors hover:border-dev-accent hover:text-dev-accent"
             >
               source ↗
             </a>

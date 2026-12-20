@@ -13,12 +13,11 @@ vi.mock("@/components/shared/ModeTransition", () => ({
 }));
 
 import { DeveloperExperience } from "./DeveloperExperience";
+import { mockMatchMedia } from "@/test/matchMedia";
 
 beforeEach(() => {
   go.mockClear();
-  window.matchMedia = vi
-    .fn()
-    .mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia;
+  window.matchMedia = mockMatchMedia();
 });
 
 afterEach(cleanup);

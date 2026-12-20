@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { portfolio } from "@/data/portfolio";
 import { ModeLink } from "@/components/shared/ModeTransition";
 import { Reveal } from "@/components/shared/Reveal";
@@ -98,7 +99,7 @@ export function ContactSection({ index }: { index: string }) {
                     <span className="display text-3xl transition-colors duration-[var(--dur-fast)] group-hover:text-gold">
                       {s.label}
                     </span>
-                    <span className="truncate font-mono text-[0.68rem] text-ivory/40">
+                    <span className="truncate font-mono text-[0.68rem] text-ivory/60">
                       {cleanUrl(s.url)} ↗
                     </span>
                   </a>
@@ -113,7 +114,7 @@ export function ContactSection({ index }: { index: string }) {
                   <span className="display text-3xl transition-colors duration-[var(--dur-fast)] group-hover:text-gold">
                     Résumé
                   </span>
-                  <span className="font-mono text-[0.68rem] text-ivory/40">
+                  <span className="font-mono text-[0.68rem] text-ivory/60">
                     PDF ↓
                   </span>
                 </a>
@@ -123,7 +124,7 @@ export function ContactSection({ index }: { index: string }) {
           </Reveal>
         </div>
 
-        <footer className="mt-28 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line pt-6 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ivory/40">
+        <footer className="mt-28 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line pt-6 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ivory/60">
           <p>
             © {profile.name}
             {profile.location && ` / ${profile.location}`}

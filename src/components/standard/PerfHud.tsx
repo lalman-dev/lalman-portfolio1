@@ -51,7 +51,7 @@ export function PerfHud() {
     <p
       aria-hidden="true"
       title="Measured live in your browser"
-      className="font-mono text-[0.62rem] tracking-[0.12em] text-ivory/40"
+      className="font-mono text-[0.62rem] tracking-[0.12em] text-ivory/60"
     >
       LCP {lcp === null ? "…" : `${(lcp / 1000).toFixed(2)}s`}
       {"  ·  "}CLS {cls.toFixed(3)}

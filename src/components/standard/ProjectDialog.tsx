@@ -58,7 +58,7 @@ export function ProjectDialog({
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
       aria-labelledby="project-dialog-title"
-      className="m-auto max-h-[88dvh] w-[min(920px,92vw)] overflow-y-auto border border-line bg-charcoal p-0 text-ivory backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+      className="project-dialog m-auto max-h-[88dvh] w-[min(920px,92vw)] overflow-y-auto border border-line bg-charcoal p-0 text-ivory backdrop:bg-black/75 backdrop:backdrop-blur-sm"
     >
       {project && (
         <div className="p-8 sm:p-12">
