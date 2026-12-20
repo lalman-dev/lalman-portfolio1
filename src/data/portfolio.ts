@@ -67,33 +67,107 @@ export const portfolio: Portfolio = {
 
   projects: [
     {
-      id: "agent-visualizer",
-      name: "Agent Visualizer",
+      id: "ryvo",
+      name: "Ryvo",
       summary:
-        "A demo that visualizes a multi-agent AI workflow: parallel tasks, retries and streaming output shown as live execution state.",
-      category: "Interactive Systems",
+        "A vehicle booking platform available on web and Android. Browse 28 vehicles across 7 categories, authenticate, and manage bookings with date ranges and pickup locations.",
+      category: "Full-Stack",
       status: "personal",
       featured: true,
       role: "Design and development",
-      skills: ["react", "typescript", "tailwind", "vite"],
-      image: "/images/projects/agent-visualizer.jpg",
+      skills: [
+        "nextjs",
+        "typescript",
+        "mongodb",
+        "auth-js",
+        "stripe",
+        "jwt",
+        "tailwind",
+        "framer-motion",
+        "vercel",
+      ],
+      image: "/images/projects/ryvo.webp",
       lighthouse: {
         performance: 100,
-        accessibility: 96,
+        accessibility: 95,
         bestPractices: 100,
-        seo: 97,
+        seo: 100,
         agenticBrowsing: "2/2",
       },
-      liveUrl: "https://agent-visualizer.vercel.app/",
-      githubUrl: "https://github.com/lalman-dev/agent-visualizer",
+      liveUrl: "https://ryvo-lux.vercel.app/",
+      githubUrl: "https://github.com/lalman-dev/ryvo",
       details: {
         problem:
-          "Multi-agent workflows are hard to follow: parallel tasks, retries and streamed output leave you guessing what the system is doing.",
+          "Booking demos often fake authentication and skip persistence. I wanted real accounts, a real database and a complete booking lifecycle.",
         approach:
-          "A reducer-based state machine simulates the agent run, and an event-sourced replay engine lets you replay it, with a DAG view built on dagre. The agent itself is simulated.",
+          "Built with Next.js App Router and MongoDB, supporting Google OAuth and email/password authentication, vehicle browsing and booking management.",
         decisions: [
-          "A pure reducer models parallel task groups, retries and cancellations as event transitions, so the UI always matches execution order.",
-          "State is derived by replaying an append-only event log through that same reducer.",
+          "Auth.js v5 with JWT sessions and bcrypt-hashed credentials.",
+          "Booking APIs verify ownership on the server.",
+          "Server components fetch vehicle data and pass it to the client booking form.",
+          "Dark and light themes use CSS custom properties.",
+          "Web and Android experiences are available under the same product identity.",
+        ],
+      },
+    },
+    {
+      id: "hacker-news-portal",
+      name: "Hacker News Reader",
+      summary:
+        "A performance-focused Hacker News reader available on web and Android, with server-rendered content, interactive search and a responsive reading experience.",
+      category: "Frontend",
+      status: "personal",
+      featured: true,
+      role: "Design and development",
+      skills: [
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwind",
+        "framer-motion",
+        "rest-api",
+      ],
+      image: "/images/projects/hacker-news-portal.webp",
+      lighthouse: {
+        performance: 99,
+        accessibility: 97,
+        bestPractices: 100,
+        seo: 100,
+      },
+      liveUrl: "https://hn-news-two.vercel.app/",
+      githubUrl: "https://github.com/lalman-dev/hn-news",
+      details: {
+        problem:
+          "Build a fast news-reading experience that balances first-load performance, search interaction and resilience when a third-party API is unreliable.",
+        approach:
+          "Used server rendering for initial content and client-side state for search, pagination and filtering, with loading and error states.",
+        decisions: [
+          "SSR for content and CSR for interactive search, selected according to page requirements.",
+          "Recursive comment threads support deeply nested discussions.",
+          "ARIA announcements support accessible comment navigation.",
+          "Web and Android versions extend the reading experience across platforms.",
+        ],
+      },
+    },
+    {
+      id: "jk-finance-crm",
+      name: "JK Finance CRM",
+      summary:
+        "A lending and loan-management CRM designed to help a finance business owner manage customer lending records, EMI schedules, repayments, overdue amounts and fines.",
+      category: "Full-Stack",
+      status: "wip",
+      featured: true,
+      role: "Full-Stack Developer — Design and Development",
+      skills: ["nextjs", "react", "typescript", "supabase"],
+      details: {
+        problem:
+          "Managing customer lending records, loan details, repayment schedules, EMIs and overdue fines can become difficult without a centralized system.",
+        approach:
+          "Building a centralized finance CRM with Next.js, React, TypeScript and Supabase, including owner authentication and lending-management workflows.",
+        decisions: [
+          "Supabase Auth handles finance-owner authentication.",
+          "Supabase provides the backend data platform.",
+          "The application is being developed around lending and repayment management workflows.",
         ],
       },
     },
@@ -101,7 +175,7 @@ export const portfolio: Portfolio = {
       id: "capital-governance-forum",
       name: "Capital Governance Forum",
       summary:
-        "Event site and registration platform for a Capital Governance Forum roundtable in the UAE, with an AI-generated decision brief.",
+        "An event website and registration platform for a Capital Governance Forum roundtable in the UAE, with an AI-generated decision brief.",
       category: "Full-Stack",
       status: "take-home",
       featured: true,
@@ -130,54 +204,64 @@ export const portfolio: Portfolio = {
         problem:
           "The brief asked for a landing page with one AI-powered feature. I extended it into a small full-stack platform.",
         approach:
-          "Registration with an admin review workflow, an email outbox, and a Gemini-based decision brief page.",
+          "Implemented registration with an admin review workflow, an email outbox and a Gemini-based decision brief page.",
         decisions: [
           "Supabase Auth with an admin allowlist protects the review workflow.",
-          "PostgreSQL with Drizzle for registrations.",
-          "Vitest for unit tests, Playwright with axe for end-to-end and accessibility checks.",
+          "PostgreSQL with Drizzle manages registrations.",
+          "Vitest supports unit testing.",
+          "Playwright with axe supports end-to-end and accessibility checks.",
         ],
       },
     },
     {
-      id: "ryvo",
-      name: "Ryvo",
+      id: "football-engine",
+      name: "Football Engine",
       summary:
-        "A vehicle booking platform: browse 28 vehicles across 7 categories, sign in, then book and cancel with date range and pickup location.",
-      category: "Full-Stack",
+        "A TypeScript-based football simulation project focused on modelling game actions and simulation logic.",
+      category: "Interactive Systems",
       status: "personal",
-      featured: true,
+      featured: false,
       role: "Design and development",
-      skills: [
-        "nextjs",
-        "typescript",
-        "mongodb",
-        "auth-js",
-        "stripe",
-        "jwt",
-        "tailwind",
-        "framer-motion",
-        "vercel",
-      ],
-      image: "/images/projects/ryvo.jpg",
-      lighthouse: {
-        performance: 100,
-        accessibility: 95,
-        bestPractices: 100,
-        seo: 100,
-        agenticBrowsing: "2/2",
-      },
-      liveUrl: "https://ryvo-lux.vercel.app/",
-      githubUrl: "https://github.com/lalman-dev/ryvo",
+      skills: ["typescript", "javascript", "vite"],
       details: {
         problem:
-          "Booking demos often fake auth and skip persistence. I wanted real accounts, a real database and a full booking lifecycle.",
+          "Representing football match activity in software requires a structured way to model actions and simulation state.",
         approach:
-          "Next.js App Router with MongoDB, Google OAuth and email/password sign-in. Stripe test payments are in progress.",
+          "Developing a TypeScript-based simulation engine for football-related game logic.",
         decisions: [
-          "Auth.js v5 with JWT sessions, bcrypt-hashed credentials, and booking APIs that check ownership on the server.",
-          "App Router route groups separate auth pages from the main app.",
-          "Server components fetch vehicle data and pass it to a client booking form.",
-          "Dark and light themes run on CSS custom properties.",
+          "TypeScript provides structured types for simulation data and logic.",
+        ],
+      },
+    },
+    {
+      id: "agent-visualizer",
+      name: "AI Agent Workflow Visualizer",
+      summary:
+        "An interactive visualization of multi-agent AI workflows, showing parallel tasks, tool calls, retries and streaming output as execution state.",
+      category: "Interactive Systems",
+      status: "personal",
+      featured: false,
+      role: "Design and development",
+      skills: ["react", "typescript", "tailwind", "vite"],
+      image: "/images/projects/agent-visualizer.webp",
+      lighthouse: {
+        performance: 100,
+        accessibility: 96,
+        bestPractices: 100,
+        seo: 97,
+        agenticBrowsing: "2/2",
+      },
+      liveUrl: "https://agent-visualizer.vercel.app/",
+      githubUrl: "https://github.com/lalman-dev/agent-visualizer",
+      details: {
+        problem:
+          "Multi-agent workflows are difficult to follow when parallel tasks, retries and streamed output make execution state unclear.",
+        approach:
+          "A reducer-based state machine simulates agent runs, while an event-sourced replay engine and DAG visualization make execution understandable. The agent itself is simulated.",
+        decisions: [
+          "A pure reducer models parallel task groups, retries and cancellations as event transitions.",
+          "State is derived by replaying an append-only event log through the same reducer.",
+          "DAG visualization represents task relationships and execution flow.",
         ],
       },
     },
@@ -185,8 +269,8 @@ export const portfolio: Portfolio = {
       id: "ai-resume-studio",
       name: "AI Resume Studio",
       summary:
-        "A multi-step resume builder with sign-in and OpenAI-generated content, streamed to the editor.",
-      category: "Full-Stack",
+        "An AI-powered resume builder that uses LLM API integration to generate and enhance professional experience descriptions and skills based on a user's career information.",
+      category: "Full-Stack AI",
       status: "personal",
       featured: false,
       role: "Design and development",
@@ -200,7 +284,7 @@ export const portfolio: Portfolio = {
         "openai",
         "jwt",
       ],
-      image: "/images/projects/ai-resume-studio.jpg",
+      image: "/images/projects/ai-resume-studio.webp",
       lighthouse: {
         performance: 100,
         accessibility: 95,
@@ -212,70 +296,20 @@ export const portfolio: Portfolio = {
       githubUrl: "https://github.com/lalman-dev/AI-Resume-Studio",
       details: {
         problem:
-          "Multi-step forms lose data when state is fragile. I wanted a flow that survives going back and forth.",
+          "Writing effective resume content is difficult when users struggle to describe their experience, communicate their skills and tailor their profiles professionally.",
         approach:
-          "React with Redux Toolkit for step state, JWT auth with protected routes, and OpenAI generation with streaming and retries.",
+          "Built a multi-step resume creation experience with authentication, structured editing and OpenAI-powered content generation and enhancement.",
         decisions: [
+          "LLM API integration helps generate and improve professional work-experience descriptions.",
+          "AI-assisted skills enhancement helps users present their capabilities more effectively.",
+          "Streaming AI responses provide content directly to the editor.",
           "Redux Toolkit keeps multi-step form state predictable.",
-          "A single global Axios interceptor fixed inconsistent JWT handling across 12 API routes.",
+          "JWT authentication protects user routes.",
+          "A global Axios interceptor fixed inconsistent JWT handling across 12 API routes.",
         ],
         challenges: [
           "A v2 pass fixed 15+ client-side and 8 server-side issues across seven staged sessions.",
         ],
-      },
-    },
-    {
-      id: "hacker-news-portal",
-      name: "Hacker News Reader",
-      summary:
-        "A performance-first Hacker News reader with a deliberate SSR/CSR split per page: server-rendered content for a fast first paint, client-side search to skip server round trips.",
-      category: "Frontend",
-      status: "personal",
-      featured: false,
-      role: "Design and development",
-      skills: [
-        "nextjs",
-        "react",
-        "typescript",
-        "tailwind",
-        "framer-motion",
-        "rest-api",
-      ],
-      image: "/images/projects/hacker-news-portal.jpg",
-      lighthouse: {
-        performance: 99,
-        accessibility: 97,
-        bestPractices: 100,
-        seo: 100,
-      },
-      liveUrl: "https://hn-news-two.vercel.app/",
-      githubUrl: "https://github.com/lalman-dev/hn-news",
-      details: {
-        problem:
-          "A good test of rendering strategy: fast first load and SEO on one side, rich client interaction on the other, over a third-party API that is not always reliable.",
-        approach:
-          "Server rendering for the first load, client state for search, pagination and filters, and loading and error states that absorb API hiccups.",
-        decisions: [
-          "SSR for content, CSR for search, chosen per page rather than per app.",
-          "Recursive comment threads with correct ARIA announcements at every nesting depth.",
-        ],
-      },
-    },
-    {
-      id: "sunrise-furniture",
-      name: "Sunrise Furniture",
-      summary: "Website for a furniture retailer, delivered in April 2026.",
-      category: "Client Website",
-      status: "client",
-      featured: false,
-      role: "Independent web developer",
-      skills: [],
-      image: "/images/projects/sunrise-furniture.jpg",
-      liveUrl: "https://www.sunrisefurnitures.com/",
-      details: {
-        problem: "A furniture retailer needed a website for its business.",
-        approach: "Responsive, business-focused layouts.",
-        decisions: [],
       },
     },
   ],
